@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 平安夜快乐</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(to bottom, #0b1d3a, #020617);
+      font-family: "Microsoft YaHei", sans-serif;
+      overflow: hidden;
+    }
+
+    .scene {
+      position: relative;
+      width: 360px;
+      height: 640px;
+      text-align: center;
+    }
+
+    /* 星空 */
+    .star {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 48px;
+      color: gold;
+      animation: twinkle 2s infinite ease-in-out;
+      text-shadow: 0 0 10px gold, 0 0 25px gold;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    /* 圣诞树整体 */
+    .tree {
+      position: absolute;
+      bottom: 140px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+    }
+
+    .layer {
+      position: relative;
+      margin: 0 auto;
+      width: 0;
+      height: 0;
+      border-left: 130px solid transparent;
+      border-right: 130px solid transparent;
+      border-bottom: 90px solid #1fbf75;
+      filter: drop-shadow(0 0 15px rgba(31,191,117,0.6));
+    }
+
+    .layer.middle {
+      margin-top: -30px;
+      border-left-width: 110px;
+      border-right-width: 110px;
+      border-bottom-width: 80px;
+    }
+
+    .layer.top {
+      margin-top: -25px;
+      border-left-width: 90px;
+      border-right-width: 90px;
+      border-bottom-width: 70px;
+    }
+
+    /* 彩灯 */
+    .light {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 6px currentColor; }
+      to { box-shadow: 0 0 18px currentColor; }
+    }
+
+    /* 装饰球 */
+    .ball {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, currentColor);
+      box-shadow: 0 0 10px currentColor;
+    }
+
+    /* 树干 */
+    .trunk {
+      width: 60px;
+      height: 70px;
+      background: linear-gradient(#8b5a2b, #5a3a18);
+      margin: -10px auto 0;
+      border-radius: 8px;
+    }
+
+    /* 爱心 */
+    .heart {
+      position: absolute;
+      color: pink;
+      font-size: 16px;
+      animation: float 6s infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-120px); opacity: 0; }
+    }
+
+    /* 祝福文字 */
+    .message {
+      position: absolute;
+      bottom: 20px;
+      width: 100%;
+      padding: 0 16px;
+    }
+
+    .message h1 {
+      font-size: 22px;
+      margin: 10px 0;
+      color: #ffeb3b;
+      text-shadow: 0 0 10px #ffeb3b;
+    }
+
+    .message p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #e0f2fe;
+    }
+
+    /* 雪花 */
+    .snow {
+      position: fixed;
+      top: -10px;
+      color: #fff;
+      font-size: 14px;
+      opacity: 0.8;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(110vh); }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="star">⭐</div>
+
+    <div class="tree">
+      <div class="layer">
+        <span class="light" style="top:30px;left:-60px;color:#ff5252"></span>
+        <span class="light" style="top:50px;left:-10px;color:#ffd740"></span>
+        <span class="light" style="top:35px;left:40px;color:#40c4ff"></span>
+        <span class="ball" style="top:60px;left:-30px;color:#ff4081"></span>
+        <span class="ball" style="top:40px;left:20px;color:#7c4dff"></span>
+      </div>
+      <div class="layer middle">
+        <span class="light" style="top:35px;left:-40px;color:#69f0ae"></span>
+        <span class="light" style="top:45px;left:30px;color:#ffab40"></span>
+        <span class="ball" style="top:55px;left:-10px;color:#ff1744"></span>
+      </div>
+      <div class="layer top">
+        <span class="light" style="top:30px;left:-20px;color:#18ffff"></span>
+        <span class="ball" style="top:40px;left:5px;color:#ff9100"></span>
+      </div>
+      <div class="trunk"></div>
+    </div>
+
+    <div class="message">
+      <h1>🎄 平安夜快乐，覃丹妮 🎄</h1>
+      <p>
+        在这个被雪花和灯光包围的夜晚，<br/>
+        愿圣诞树为你点亮所有温柔。<br/>
+        愿快乐、平安与爱，<br/>
+        在这个圣诞节和未来的每一天，<br/>
+        都陪伴着你 ❤️
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // 雪花
+    for (let i = 0; i < 60; i++) {
+      const snow = document.createElement('div');
+      snow.className = 'snow';
+      snow.innerText = '❄';
+      snow.style.left = Math.random() * 100 + 'vw';
+      snow.style.animationDuration = 6 + Math.random() * 6 + 's';
+      snow.style.fontSize = 8 + Math.random() * 14 + 'px';
+      document.body.appendChild(snow);
+    }
+
+    // 爱心漂浮
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerText = '❤';
+      heart.style.left = 30 + Math.random() * 40 + '%';
+      heart.style.bottom = '120px';
+      heart.style.fontSize = 14 + Math.random() * 12 + 'px';
+      heart.style.animationDuration = 4 + Math.random() * 4 + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 800);
+
+    // 点击圣诞树闪光
+    const tree = document.querySelector('.tree');
+    tree.addEventListener('click', () => {
+      tree.style.filter = 'drop-shadow(0 0 40px #ffeb3b)';
+      setTimeout(() => tree.style.filter = '', 600);
+      for (let i = 0; i < 10; i++) createHeart();
+    });
+
+    // 打字机祝福
+    const msg = document.querySelector('.message p');
+    const text = msg.innerHTML;
+    msg.innerHTML = '';
+    let idx = 0;
+    const timer = setInterval(() => {
+      msg.innerHTML = text.slice(0, idx++);
+      if (idx > text.length) clearInterval(timer);
+    }, 40);
+  </script>
+</body>
+</html>
